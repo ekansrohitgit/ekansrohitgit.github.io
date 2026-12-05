@@ -137,3 +137,58 @@ footer{padding:60px 0 50px;text-align:center;font:400 13px var(--mono);color:var
 }
 @media(max-width:480px){.skills{grid-template-columns:1fr}body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== Mobile polish (phones and small tablets) ===== */
+@media (max-width:820px){
+  html{scroll-padding-top:16px}
+  body{font-size:16px;line-height:1.65}
+  /* nav becomes a bottom dock, so the theme switch is always reachable */
+  nav{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 20px);padding:5px;gap:2px;overflow:visible;justify-content:center}
+  nav a{padding:9px 10px;font-size:13px}
+  nav a[href="#education"]{display:none}
+  .sw{width:54px;height:32px;margin-left:2px}
+  .sw .k{width:24px;height:24px}
+  .sw.light .k{transform:translateX(22px)}
+  /* lighter effects: the displacement filter is heavy on phones */
+  .refract{backdrop-filter:blur(16px) saturate(1.6) brightness(1.05);-webkit-backdrop-filter:blur(16px) saturate(1.6) brightness(1.05)}
+  .bl{filter:blur(44px)}
+  .bl:nth-child(4){display:none}
+  .grain{display:none}
+  section{padding:64px 0 6px}
+  .hero{min-height:auto;padding:36px 0 20px}
+  .hero .grid{gap:26px}
+  h1{font-size:clamp(54px,17vw,76px);margin:16px 0 16px}
+  .tag{font-size:12px;padding:6px 12px}
+  .lead{font-size:17px}
+  .btns{margin-top:22px;gap:10px}
+  .btn{padding:14px 22px;min-height:46px;font-size:15px}
+  .me{max-width:270px;margin:6px auto 0;padding:11px;border-radius:34px;transform:rotate(1.5deg)}
+  .pic{border-radius:24px}
+  h2{font-size:clamp(34px,10vw,46px)}
+  .about{gap:16px;margin-top:20px}
+  .about .glass{padding:24px 22px}
+  .card{padding:22px;min-height:0}
+  .card h3{font-size:30px}
+  .skills{grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .sk{padding:18px 16px}
+  .sk h3{font-size:20px}
+  .sk p{font-size:13px;margin-bottom:12px}
+  .edu .glass{padding:22px}
+  .contact{padding:24px 20px;gap:26px;margin-top:22px}
+  .contact h3{font-size:30px}
+  .links a{padding:14px 16px;min-height:48px;align-items:center;gap:10px}
+  .links a span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .f input,.f textarea{font-size:16px} /* 16px stops iPhone from zooming on tap */
+  footer{padding:40px 0 calc(96px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:380px){
+  nav a{padding:9px 8px;font-size:12.5px}
+  .skills{grid-template-columns:1fr}
+}
+/* no hover-lift on touch screens */
+@media (hover:none){.card:hover{transform:none}.glass::before{display:none}}
+
+/* nav must stay fixed: .glass sets position:relative and was overriding it */
+nav.glass{position:fixed}
+.links{padding:0}
+footer{padding-left:16px;padding-right:16px}
